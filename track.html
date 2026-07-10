@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Track your order — Mboost</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Press+Start+2P&display=swap" rel="stylesheet">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<div class="promobar"><span class="tick">★ LAUNCH WEEK — <b>50% OFF</b> FIRST PACK · CODE <b>LAUNCH50</b> · REAL HUMANS · REAL POSTS · REAL GROWTH · ★ LAUNCH WEEK — <b>50% OFF</b> FIRST PACK · CODE <b>LAUNCH50</b> · REAL HUMANS · REAL POSTS · REAL GROWTH ·</span></div>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a class="logo" href="index.html"><span class="logo-mark">&gt;_</span>m<em>boost</em></a>
+    <div class="nav-links">
+      <a href="index.html#platforms">Platforms</a>
+      <a href="index.html#how">How it works</a>
+      <a href="index.html#features">Features</a>
+      <a href="track.html" class="active">Track order</a>
+    </div>
+    <a class="btn btn-primary" href="order.html">Build my pack</a>
+  </div>
+</nav>
+
+<main class="track-main wrap">
+  <div class="track-card center">
+    <span class="kicker boot boot-1">order.status()</span>
+    <h2 class="boot boot-2">Track your pack.</h2>
+    <p class="sub boot boot-3" style="margin:0 auto 34px">Enter the email you used at checkout and your order ID from the receipt — or scroll down for orders saved on this device.</p>
+
+    <div class="panel boot boot-4" style="text-align:left">
+      <div class="field" style="margin-bottom:16px">
+        <label for="t-email">Email</label>
+        <input class="input" id="t-email" type="email" placeholder="you@brand.com">
+      </div>
+      <div class="field" style="margin-bottom:20px">
+        <label for="t-id">Order ID</label>
+        <input class="input mono" id="t-id" placeholder="e.g. 4feba3ae-a1bd-49f9-…" style="font-size:13px">
+      </div>
+      <button class="btn btn-primary btn-lg" id="t-find" style="width:100%">Track order</button>
+    </div>
+
+    <div id="t-result"></div>
+
+    <h2 class="boot boot-5" style="font-size:24px;margin-top:64px">Orders on this device</h2>
+    <div id="t-list" class="boot boot-6"></div>
+
+    <p style="margin-top:44px;font-size:13px;color:var(--gray);font-family:var(--font-mono)">Paid but no receipt? Check spam or contact <a data-support href="#" style="color:var(--orange);font-weight:600">support</a>.</p>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap foot-bottom" style="margin-top:0">
+    <span>© 2026 <span data-brand>Mboost</span></span>
+    <span class="status-ok">all systems operational</span>
+    <span>// your queue, your control — pause anytime</span>
+  </div>
+</footer>
+
+<script src="assets/app.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const STAGES = [
+    { pct: 8,  label: "Preparing kickoff",  desc: "Intake received. A strategist is being matched to your niche — expect your content plan within 24–48h." },
+    { pct: 30, label: "Strategy & plan",    desc: "Your content plan is in the works: concepts, hooks and a publishing calendar for your approval." },
+    { pct: 60, label: "In production",      desc: "Designers and editors are producing your batch. You'll review everything before it ships." },
+    { pct: 85, label: "Publishing",         desc: "Approved content is live in the queue and shipping on your cadence." },
+    { pct: 100, label: "Delivered",         desc: "Pack complete! Your results report is on its way to your inbox." },
+  ];
+
+  /* simulate progress by order age (demo) */
+  function liveProgress(o) {
+    const hours = (Date.now() - new Date(o.date)) / 36e5;
+    const pct = Math.min(100, Math.round(o.progress + hours * 1.5));
+    return { pct, stage: STAGES.filter(s => pct >= s.pct).pop() || STAGES[0] };
+  }
+
+  function orderCard(o, found = false) {
+    const { pct, stage } = liveProgress(o);
+    const p = PLATFORMS[o.platform];
+    const goalName = o.goalLabel || (CONTENT_TYPES[o.ctype] || {}).name || "Pack";
+    const d = new Date(o.date);
+    return `
+    <div class="order-card ${found ? "found" : ""}">
+      ${found ? '<div class="kicker" style="margin-bottom:10px">order found</div>' : ""}
+      <div class="order-head">
+        <div>
+          <div class="oh-title" style="display:flex;align-items:center;gap:10px">
+            <span style="color:var(--orange);width:22px;height:22px;display:inline-block">${ICONS[o.platform]}</span>
+            ${p.name} <span class="badge">${o.status === "Awaiting payment" ? "PENDING" : "PAID"}</span>
+          </div>
+          <div class="order-meta">@${o.handle}<br>${o.id}<br>${d.toLocaleDateString()}, ${d.toLocaleTimeString()}</div>
+        </div>
+        <div class="price">${eur(o.total)}</div>
+      </div>
+      <div class="progress-block">
+        <div class="pb-head">
+          <span>${goalName} · target ${o.size.toLocaleString()} — ${stage.label}</span>
+          <span class="pct">${pct}%</span>
+        </div>
+        <p>${stage.desc}</p>
+        <div class="pbar"><i data-w="${pct}"></i></div>
+      </div>
+      <div class="order-actions">
+        <button class="btn btn-ghost" onclick="toast('Queue paused — resume anytime. (Demo)')">❚❚ Pause queue</button>
+        <a class="link" href="order.html?platform=${o.platform}${o.goal ? "&goal=" + o.goal : ""}&size=${o.size}">↻ Re-order</a>
+        <a class="link" href="order.html">+ New order</a>
+        <button class="link" onclick="toast('Receipt re-sent (demo)')" style="font-family:inherit">Resend receipt</button>
+      </div>
+    </div>`;
+  }
+
+  /* animate bars after injecting */
+  function animateBars(root) {
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      root.querySelectorAll(".pbar i[data-w]").forEach(i => i.style.width = i.dataset.w + "%");
+    }));
+  }
+
+  /* find order */
+  $id("t-find").onclick = () => {
+    const email = $id("t-email").value.trim().toLowerCase();
+    const id = $id("t-id").value.trim().toLowerCase();
+    const res = $id("t-result");
+    const hit = getOrders().find(o => o.id.toLowerCase() === id && o.email.toLowerCase() === email);
+    if (hit) { res.innerHTML = orderCard(hit, true); animateBars(res); }
+    else {
+      res.innerHTML = `<div class="order-card"><div class="track-empty">
+        <b style="color:var(--danger)">No order found for that email + ID combo.</b><br><br>
+        Double-check your receipt — or if you ordered on another device, orders are stored per-device in this demo.
+      </div></div>`;
+    }
+    res.scrollIntoView({ behavior: "smooth", block: "center" });
+  };
+
+  /* list local orders */
+  function renderList() {
+    const list = getOrders();
+    const box = $id("t-list");
+    box.innerHTML = list.length
+      ? list.map(o => orderCard(o)).join("")
+      : `<div class="order-card"><div class="track-empty">No orders on this device yet.<br><br><a href="order.html" style="color:var(--orange);font-weight:600">Build your first pack →</a></div></div>`;
+    animateBars(box);
+  }
+  renderList();
+
+  /* deep link ?id= */
+  const qid = new URLSearchParams(location.search).get("id");
+  if (qid) {
+    const o = getOrders().find(x => x.id === qid);
+    if (o) { $id("t-email").value = o.email; $id("t-id").value = o.id; $id("t-find").click(); }
+  }
+});
+</script>
+</body>
+</html>

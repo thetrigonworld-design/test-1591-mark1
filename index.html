@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mboost — Organic social growth. Player one: your brand.</title>
+<meta name="description" content="Real strategists and creators plan, produce and post content for your Instagram, TikTok, YouTube, X, Facebook and LinkedIn. Organic packs, real growth.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Press+Start+2P&display=swap" rel="stylesheet">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<div id="scrollbar"></div>
+
+<div class="promobar"><span class="tick">★ LAUNCH WEEK — <b>50% OFF</b> FIRST PACK · CODE <b>LAUNCH50</b> · REAL HUMANS · REAL POSTS · REAL GROWTH · ★ LAUNCH WEEK — <b>50% OFF</b> FIRST PACK · CODE <b>LAUNCH50</b> · REAL HUMANS · REAL POSTS · REAL GROWTH ·</span></div>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a class="logo" href="index.html"><span class="logo-mark">&gt;_</span>m<em>boost</em></a>
+    <div class="nav-links">
+      <a href="index.html#platforms">Platforms</a>
+      <a href="index.html#how">How it works</a>
+      <a href="index.html#features">Features</a>
+      <a href="index.html#reviews">Reviews</a>
+      <a href="track.html">Track order</a>
+    </div>
+    <a class="btn btn-primary" href="order.html">Build my pack</a>
+  </div>
+</nav>
+
+<!-- ================= HERO ================= -->
+<header class="hero">
+  <canvas id="rain"></canvas>
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow boot boot-1"><span class="dot"></span>organic content agency</span>
+      <h1 class="boot boot-2">Your brand,<br>but <span class="hl"><span class="scramble" id="scramble">daily</span><svg class="squig" viewBox="0 0 200 20" preserveAspectRatio="none" aria-hidden="true"><path d="M4 14 C 40 4, 70 20, 105 10 C 130 3, 128 20, 108 17 C 92 15, 140 4, 196 10"/></svg></span></h1>
+      <p class="lede boot boot-3">A content agency that runs like a dev team. Pick a platform, pick a pack — our strategists, designers and editors <b>plan, produce and post</b> everything. Organically. No fake numbers, no shortcuts.</p>
+      <div class="hero-ctas boot boot-4">
+        <a class="btn btn-primary btn-lg" href="order.html">Build my pack →</a>
+        <a class="btn btn-ghost btn-lg" href="#how">See how it works</a>
+      </div>
+      <p class="hero-note boot boot-5">// avg. kickoff in 24–48h · pause anytime · every order tracked in one place</p>
+      <div class="hud-chips boot boot-6">
+        <div class="hud-chip"><b id="c-posts">0</b>posts shipped</div>
+        <div class="hud-chip"><b id="c-brands">0</b>brands growing</div>
+        <div class="hud-chip"><b>6</b>platforms covered</div>
+      </div>
+    </div>
+
+    <div class="term boot boot-4" aria-hidden="true">
+      <div class="term-bar"><i></i><i></i><i></i><span class="term-title">growth.exe — mboost</span></div>
+      <div class="term-body" id="hero-term"></div>
+    </div>
+  </div>
+</header>
+
+
+<!-- ================= PLATFORMS ================= -->
+<section id="platforms">
+  <div class="wrap center rv">
+    <span class="kicker">platforms</span>
+    <h2>Every feed. One team.</h2>
+    <p class="sub">One pack covers strategy, production and publishing for the platform you choose. Same squad, same quality bar, everywhere your audience scrolls.</p>
+    <div class="plat-grid stagger" id="plat-grid"></div>
+  </div>
+</section>
+
+
+<!-- ================= BEFORE / AFTER ================= -->
+<section id="proof" class="section-alt">
+  <div class="wrap rv">
+    <div class="proof-grid">
+    <div class="proof-media">
+    <div class="ba-wrap">
+      <div class="ba" id="ba" style="--pos:50%">
+        <!-- BEFORE -->
+        <div class="ba-side ba-before">
+          <div class="igp-top">
+            <img class="igp-av" src="https://picsum.photos/seed/pk-av/148" alt="">
+            <div class="igp-stats">
+              <div><b>3</b><span>posts</span></div>
+              <div><b>10</b><span>followers</span></div>
+              <div><b>84</b><span>following</span></div>
+            </div>
+          </div>
+          <div class="igp-name"><b>Atelier Morra</b><span>Ceramics studio · Lisboa 🏺</span></div>
+          <div class="igp-btn dim">Follow</div>
+          <div class="ba-grid" id="ba-grid-before"></div>
+        </div>
+        <!-- AFTER -->
+        <div class="ba-after">
+          <div class="ba-side">
+            <div class="igp-top">
+              <img class="igp-av" src="https://picsum.photos/seed/pk-av/148" alt="">
+              <div class="igp-stats">
+                <div><b>96</b><span>posts</span></div>
+                <div><b>1,024</b><span>followers</span></div>
+                <div><b>112</b><span>following</span></div>
+              </div>
+            </div>
+            <div class="igp-name"><b>Atelier Morra</b><span>Ceramics studio · Lisboa 🏺 new drop every friday</span></div>
+            <div class="igp-btn">Follow</div>
+            <div class="ba-grid" id="ba-grid-after"></div>
+          </div>
+        </div>
+        <span class="ba-tag before">Before</span>
+        <span class="ba-tag after">After</span>
+        <div class="ba-bar"></div>
+        <input type="range" min="0" max="100" value="50" id="ba-range" aria-label="Before / after comparison slider">
+      </div>
+    </div>
+    </div>
+    <div class="proof-copy">
+      <span class="kicker">drag the line</span>
+      <h2>Same profile. <span class="hl2">One pack later.</span></h2>
+      <p class="sub">Drag the slider. Left is the profile we inherited — right is the same account after one 30-post Growth pack. No ads, no tricks, just consistent publishing.</p>
+      <div class="ba-caption">
+        <span>// 90 days · one Growth pack · zero ads</span>
+        <span>followers <b>10 → 1,024</b></span>
+        <span>posting <b>3 → 30/mo</b></span>
+      </div>
+      <a class="btn btn-primary" href="order.html?platform=instagram&goal=followers&size=1000" style="margin-top:26px">Start a Growth pack →</a>
+    </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PROCESS FLOW ================= -->
+<section id="how">
+  <div class="wrap rv">
+    <span class="kicker">how it works</span>
+    <h2>Process <span class="hl2">timeline<svg class="squig" viewBox="0 0 200 20" preserveAspectRatio="none" aria-hidden="true"><path d="M4 14 C 40 4, 70 20, 105 10 C 130 3, 128 20, 108 17 C 92 15, 140 4, 196 10"/></svg></span></h2>
+    <p class="sub">From first click to a feed that runs itself — every pack moves through the same simple flow.</p>
+
+    <div class="flow">
+      <div class="flow-row">
+        <span class="flow-start"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8l-5-5z"/><path d="M14 3v5h5"/></svg></span>
+        <span class="flow-pill">Pick platform &amp; pack</span>
+        <span class="flow-arr"></span>
+        <span class="flow-pill">Quick intake form</span>
+        <span class="flow-arr"></span>
+        <span class="flow-pill">Strategist builds your plan</span>
+      </div>
+      <div class="flow-bend"></div>
+      <div class="flow-row rev">
+        <span class="flow-pill violet">Your feed grows</span>
+        <span class="flow-arr rev"></span>
+        <span class="flow-pill">We publish on schedule</span>
+        <span class="flow-arr rev"></span>
+        <span class="flow-pill">You approve, we produce</span>
+      </div>
+      <p class="flow-note">// kickoff in <b>24–48h</b> · pause or reshuffle anytime · report at the end of every pack</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FEATURE GRID ================= -->
+<section id="features" class="section-alt">
+  <div class="wrap center rv">
+    <span class="kicker">what_ships</span>
+    <h2>Everything's in every pack.</h2>
+    <p class="sub">No add-ons, no upsells. One price ships the whole growth machine.</p>
+  </div>
+  <div class="wrap feat-grid stagger">
+    <div class="feat-card big">
+      <div class="feat-tx"><b>Real strategists</b><span>A human plans every post for your niche — hooks, angles, calendar.</span></div>
+      <div class="feat-ic">◐</div>
+    </div>
+    <div class="feat-card">
+      <div class="feat-tx"><b>Fast kickoff</b><span>Plan in your inbox within 24–48h of ordering.</span></div>
+      <div class="feat-ic">⚡</div>
+    </div>
+    <div class="feat-card">
+      <div class="feat-tx"><b>You approve everything</b><span>Nothing publishes without your green light. Unlimited first-batch revisions.</span></div>
+      <div class="feat-ic">✓</div>
+    </div>
+    <div class="feat-card big">
+      <div class="feat-tx"><b>Design, captions &amp; hashtags</b><span>Fully produced content — not briefs. Shipped ready to post.</span></div>
+      <div class="feat-ic">◈</div>
+    </div>
+    <div class="feat-card">
+      <div class="feat-tx"><b>You keep control</b><span>No passwords, ever. Pause or reschedule the queue anytime.</span></div>
+      <div class="feat-ic">▚</div>
+    </div>
+    <div class="feat-card">
+      <div class="feat-tx"><b>Plain-English reports</b><span>See exactly what shipped and what it moved.</span></div>
+      <div class="feat-ic">▤</div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= STATS ================= -->
+<section class="section-alt">
+  <div class="wrap rv">
+    <span class="kicker">results</span>
+    <h2>The numbers compile.</h2>
+    <div class="stats stagger">
+      <div class="stat"><div class="n" data-count="12400">0</div><div class="l">posts produced &amp; published</div></div>
+      <div class="stat"><div class="n" data-count="640">0</div><div class="l">brands &amp; creators shipped for</div></div>
+      <div class="stat"><div class="n" data-count="97" data-suffix="%">0</div><div class="l">of clients reorder a pack</div></div>
+      <div class="stat"><div class="n" data-count="24" data-suffix="h">0</div><div class="l">avg. kickoff time</div></div>
+    </div>
+
+    <div class="laurels stagger">
+      <div class="laurel"><svg class="laurel-svg" viewBox="0 0 44 64" aria-hidden="true"><path d="M34 6 C14 14 8 34 16 58" stroke="currentColor" stroke-width="2" fill="none"/><g fill="currentColor"><ellipse cx="30" cy="10" rx="6" ry="2.6" transform="rotate(-30 30 10)"/><ellipse cx="22" cy="18" rx="6.5" ry="2.8" transform="rotate(-10 22 18)"/><ellipse cx="16" cy="28" rx="7" ry="3" transform="rotate(10 16 28)"/><ellipse cx="14" cy="39" rx="7" ry="3" transform="rotate(30 14 39)"/><ellipse cx="15" cy="50" rx="6.5" ry="2.8" transform="rotate(50 15 50)"/></g></svg><div><b>&lt;24h</b><span>Avg kickoff</span></div><svg class="laurel-svg flip" viewBox="0 0 44 64" aria-hidden="true"><path d="M34 6 C14 14 8 34 16 58" stroke="currentColor" stroke-width="2" fill="none"/><g fill="currentColor"><ellipse cx="30" cy="10" rx="6" ry="2.6" transform="rotate(-30 30 10)"/><ellipse cx="22" cy="18" rx="6.5" ry="2.8" transform="rotate(-10 22 18)"/><ellipse cx="16" cy="28" rx="7" ry="3" transform="rotate(10 16 28)"/><ellipse cx="14" cy="39" rx="7" ry="3" transform="rotate(30 14 39)"/><ellipse cx="15" cy="50" rx="6.5" ry="2.8" transform="rotate(50 15 50)"/></g></svg></div>
+      <div class="laurel"><svg class="laurel-svg" viewBox="0 0 44 64" aria-hidden="true"><path d="M34 6 C14 14 8 34 16 58" stroke="currentColor" stroke-width="2" fill="none"/><g fill="currentColor"><ellipse cx="30" cy="10" rx="6" ry="2.6" transform="rotate(-30 30 10)"/><ellipse cx="22" cy="18" rx="6.5" ry="2.8" transform="rotate(-10 22 18)"/><ellipse cx="16" cy="28" rx="7" ry="3" transform="rotate(10 16 28)"/><ellipse cx="14" cy="39" rx="7" ry="3" transform="rotate(30 14 39)"/><ellipse cx="15" cy="50" rx="6.5" ry="2.8" transform="rotate(50 15 50)"/></g></svg><div><b>97%</b><span>Reorder rate</span></div><svg class="laurel-svg flip" viewBox="0 0 44 64" aria-hidden="true"><path d="M34 6 C14 14 8 34 16 58" stroke="currentColor" stroke-width="2" fill="none"/><g fill="currentColor"><ellipse cx="30" cy="10" rx="6" ry="2.6" transform="rotate(-30 30 10)"/><ellipse cx="22" cy="18" rx="6.5" ry="2.8" transform="rotate(-10 22 18)"/><ellipse cx="16" cy="28" rx="7" ry="3" transform="rotate(10 16 28)"/><ellipse cx="14" cy="39" rx="7" ry="3" transform="rotate(30 14 39)"/><ellipse cx="15" cy="50" rx="6.5" ry="2.8" transform="rotate(50 15 50)"/></g></svg></div>
+      <div class="laurel"><svg class="laurel-svg" viewBox="0 0 44 64" aria-hidden="true"><path d="M34 6 C14 14 8 34 16 58" stroke="currentColor" stroke-width="2" fill="none"/><g fill="currentColor"><ellipse cx="30" cy="10" rx="6" ry="2.6" transform="rotate(-30 30 10)"/><ellipse cx="22" cy="18" rx="6.5" ry="2.8" transform="rotate(-10 22 18)"/><ellipse cx="16" cy="28" rx="7" ry="3" transform="rotate(10 16 28)"/><ellipse cx="14" cy="39" rx="7" ry="3" transform="rotate(30 14 39)"/><ellipse cx="15" cy="50" rx="6.5" ry="2.8" transform="rotate(50 15 50)"/></g></svg><div><b>6</b><span>Platforms</span></div><svg class="laurel-svg flip" viewBox="0 0 44 64" aria-hidden="true"><path d="M34 6 C14 14 8 34 16 58" stroke="currentColor" stroke-width="2" fill="none"/><g fill="currentColor"><ellipse cx="30" cy="10" rx="6" ry="2.6" transform="rotate(-30 30 10)"/><ellipse cx="22" cy="18" rx="6.5" ry="2.8" transform="rotate(-10 22 18)"/><ellipse cx="16" cy="28" rx="7" ry="3" transform="rotate(10 16 28)"/><ellipse cx="14" cy="39" rx="7" ry="3" transform="rotate(30 14 39)"/><ellipse cx="15" cy="50" rx="6.5" ry="2.8" transform="rotate(50 15 50)"/></g></svg></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= TRUST LOGOS ================= -->
+<section class="trust-strip rv">
+  <div class="wrap center">
+    <p class="trust-cap">Trusted by creators &amp; brands worldwide</p>
+    <div class="trust-logos">
+      <span>NORTHWIND</span><span>lumen&amp;co</span><span>Vantage</span><span>OAKLINE</span><span>brightly</span><span>Kestrel</span><span>MERIDIAN</span>
+    </div>
+  </div>
+</section>
+
+<!-- ================= REVIEWS (Trustpilot style) ================= -->
+<section id="reviews">
+  <div class="wrap center rv">
+    <div class="tp-laurel"><span class="lf">❰</span><span class="kicker" style="margin:0">testimonials</span><span class="lf">❱</span></div>
+    <h2>What our clients say.</h2>
+    <p class="sub">Real feedback from brands and creators after their packs shipped.</p>
+
+    <div class="tp-badge-inline">
+      <b>Excellent</b>
+      <span class="tp-stars">★★★★★</span>
+      <span class="tp-rated">Rated <b>4.9/5</b></span>
+      <span class="tp-div"></span>
+      <span class="tp-faces"><i>M</i><i>D</i><i>S</i></span>
+      <span class="tp-trust">Trusted by 20,000+ customers</span>
+    </div>
+
+    <div class="tp-grid stagger">
+      <div class="tp-card">
+        <div class="tp-top"><span class="tp-stars sm">★★★★★</span><span class="tp-date">07/02/2026</span></div>
+        <h4>Finally consistent</h4>
+        <p>I stopped dreading my own feed. They sent a plan, I clicked approve, and 30 posts just… appeared — on time, on brand, better than mine.</p>
+        <div class="tp-who"><span class="avatar">M</span><div><b>Maja K.</b><span>Skincare brand · Instagram</span></div></div>
+      </div>
+      <div class="tp-card">
+        <div class="tp-top"><span class="tp-stars sm">★★★★★</span><span class="tp-date">07/07/2026</span></div>
+        <h4>Super helpful team</h4>
+        <p>The editing on the reels pack was genuinely better than editors I'd hired directly. Their strategist walked me through everything — definitely a 5-star experience.</p>
+        <div class="tp-who"><span class="avatar">D</span><div><b>Dario F.</b><span>Fitness coach · TikTok</span></div></div>
+      </div>
+      <div class="tp-card">
+        <div class="tp-top"><span class="tp-stars sm">★★★★★</span><span class="tp-date">13/11/2025</span></div>
+        <h4>Perfect for B2B</h4>
+        <p>Our LinkedIn went from ghost town to actual inbound leads in one 60-post pack. Other agencies charge more for less, and the quality is often unreliable. Not here.</p>
+        <div class="tp-who"><span class="avatar">S</span><div><b>Sandra L.</b><span>B2B SaaS · LinkedIn</span></div></div>
+      </div>
+      <div class="tp-card">
+        <div class="tp-top"><span class="tp-stars sm">★★★★★</span><span class="tp-date">10/09/2025</span></div>
+        <h4>Fast and reliable</h4>
+        <p>Kickoff was quick and the queue just runs. I bought a pack for two accounts and both are shipping daily without me touching anything. Great value.</p>
+        <div class="tp-who"><span class="avatar">R</span><div><b>Rui P.</b><span>E-commerce · Facebook</span></div></div>
+      </div>
+      <div class="tp-card">
+        <div class="tp-top"><span class="tp-stars sm">★★★★★</span><span class="tp-date">12/11/2025</span></div>
+        <h4>Great content and reports</h4>
+        <p>I use packs across TikTok and YouTube and it's a great deal for the quality. Loads of specialists who help with any request — right now the best I've found.</p>
+        <div class="tp-who"><span class="avatar">C</span><div><b>Claire D.</b><span>Creator · YouTube</span></div></div>
+      </div>
+      <div class="tp-card">
+        <div class="tp-top"><span class="tp-stars sm">★★★★★</span><span class="tp-date">25/09/2025</span></div>
+        <h4>Good service</h4>
+        <p>Attention to detail and the support responds quickly and resolves issues promptly. I'll definitely order another pack for my next launch.</p>
+        <div class="tp-who"><span class="avatar">L</span><div><b>Lukas M.</b><span>Startup founder · X</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FAQ ================= -->
+<section class="section-alt">
+  <div class="wrap center rv">
+    <span class="kicker">faq</span>
+    <h2>Questions, answered.</h2>
+    <div class="faq">
+      <details>
+        <summary>Is this really organic content?</summary>
+        <p>100% real. Every post is planned by a strategist, produced by our designers and editors, and published to your account. We never buy followers, likes or views — that violates platform rules and we don't touch it.</p>
+      </details>
+      <details>
+        <summary>Do you need my account password?</summary>
+        <p>No. We publish via official scheduling tools (or hand you a ready-to-post queue if you prefer). You keep full control of your account at all times.</p>
+      </details>
+      <details>
+        <summary>Do I get to approve content before it goes live?</summary>
+        <p>Yes — every pack starts with a content plan you approve, and you can review each batch before it's published. Unlimited revision rounds on the first batch.</p>
+      </details>
+      <details>
+        <summary>How fast does my pack start?</summary>
+        <p>Kickoff is within 24–48 hours of ordering: you'll get a short intake form, then your strategist sends the plan. Publishing starts as soon as you approve.</p>
+      </details>
+      <details>
+        <summary>Can I pause or change the schedule?</summary>
+        <p>Anytime. Packs never expire — pause the queue, change cadence, or reshuffle upcoming posts from your order page.</p>
+      </details>
+      <details>
+        <summary>What if I'm not happy with the content?</summary>
+        <p>First batch comes with unlimited revisions. If we still can't hit the mark, we refund the unpublished remainder of your pack. Simple.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CTA ================= -->
+<section>
+  <div class="wrap rv">
+    <div class="cta-banner">
+      <span class="kicker">mboost init --your-brand</span>
+      <h2>Your next 30 posts are one click away.</h2>
+      <p class="sub">Pick a platform, pick a pack, and watch your feed start shipping.</p>
+      <a class="btn btn-primary btn-lg" href="order.html">Build my pack →</a>
+      <div class="press">one-time packs · no subscription · kickoff in 24–48h</div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="col" style="max-width:280px">
+        <a class="logo" href="index.html" style="margin-bottom:14px"><span class="logo-mark">&gt;_</span>m<em>boost</em></a>
+        <p style="font-size:13.5px;color:var(--gray);font-family:var(--font-mono)">Organic social growth, shipped like code. Real strategists, real creators, real posts.</p>
+      </div>
+      <div class="col">
+        <h4>Product</h4>
+        <a href="order.html">build a pack</a>
+        <a href="track.html">Track order</a>
+        <a href="index.html#features">what’s included</a>
+        <a href="index.html#how">How it works</a>
+      </div>
+      <div class="col">
+        <h4>Platforms</h4>
+        <a href="order.html?platform=instagram">instagram</a>
+        <a href="order.html?platform=tiktok">tiktok</a>
+        <a href="order.html?platform=youtube">youtube</a>
+        <a href="order.html?platform=twitter">x / twitter</a>
+        <a href="order.html?platform=linkedin">linkedin</a>
+      </div>
+      <div class="col">
+        <h4>Support</h4>
+        <a data-support href="#">support email</a>
+        <a href="index.html#reviews">Reviews</a>
+        <a href="#">terms</a>
+        <a href="#">privacy</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 <span data-brand>Mboost</span> · <span data-brand-domain>mboost.io</span></span>
+      <span class="status-ok">all systems operational</span>
+      <span>// handcrafted content, shipped daily</span>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/app.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  initRain("rain");
+
+  /* hero terminal animation — loops forever */
+  const TERM_SCRIPT = [
+    { html: '<span class="c"># your brand, but shipping daily</span>', speed: 10, delay: 250 },
+    { html: '<span class="p">$</span> <span class="w">mboost run --platform tiktok --pack 1000</span>', speed: 22, delay: 350 },
+    { html: '<span class="ok">[OK]</span> strategist assigned <span class="c">(hi, it\'s Lena)</span>', instant: true, delay: 300 },
+    { html: '<span class="ok">[OK]</span> content plan drafted <span class="num">30/30</span> ideas', instant: true, delay: 300 },
+    { html: '<span class="ok">[OK]</span> hooks A/B tested <span class="c">— winner: “wait for it”</span>', instant: true, delay: 300 },
+    { html: '<span class="ok">[OK]</span> publishing queue armed <span class="num">09:00</span> daily', instant: true, delay: 380 },
+    { html: '&nbsp;', instant: true, delay: 100 },
+    { html: '<span class="w">deploying content</span> <span class="num">█████████████░░</span> <span class="num">87%</span>', instant: true, delay: 460 },
+    { html: '<span class="ok">→ reach up 214% vs last month. queue healthy. reach climbing.</span>', speed: 14, delay: 900 },
+    { html: '&nbsp;', instant: true, delay: 200 },
+    { html: '<span class="c"># achievement unlocked: consistency</span>', speed: 12, delay: 1800 },
+  ];
+  function runTerm() {
+    typeLines($id("hero-term"), TERM_SCRIPT, () => {
+      const cur = document.createElement("span");
+      cur.className = "ln";
+      cur.innerHTML = '<span class="p">$</span> <span class="cursor"></span>';
+      $id("hero-term").appendChild(cur);
+      setTimeout(runTerm, 5200);
+    });
+  }
+  runTerm();
+
+  /* platform grid */
+  const pg = $id("plat-grid");
+  Object.entries(PLATFORMS).forEach(([id, p]) => {
+    const a = document.createElement("a");
+    a.className = "plat-card";
+    a.href = "order.html?platform=" + id;
+    a.innerHTML = `${ICONS[id]}${p.name}<small>FROM €${Math.min(...PLATFORM_CONFIG[id].goals.map(g => g.price)).toFixed(3)}/UNIT</small>`;
+    pg.appendChild(a);
+  });
+  initReveal();
+
+  /* hero HUD counters */
+  function count(el, target, dur = 1600) {
+    const t0 = performance.now();
+    (function tick(t) {
+      const k = Math.min(1, (t - t0) / dur), eased = 1 - Math.pow(1 - k, 3);
+      el.textContent = Math.round(target * eased).toLocaleString();
+      if (k < 1) requestAnimationFrame(tick);
+    })(t0);
+  }
+  setTimeout(() => { count($id("c-posts"), 12400); count($id("c-brands"), 640); }, 700);
+
+  /* animated counters in stats */
+  const cio = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return;
+    cio.unobserve(e.target);
+    const el = e.target, target = +el.dataset.count, suf = el.dataset.suffix || "";
+    if (el.dataset.static !== undefined) { el.textContent = el.dataset.static; return; }
+    const t0 = performance.now(), dur = 1400;
+    (function tick(t) {
+      const k = Math.min(1, (t - t0) / dur), eased = 1 - Math.pow(1 - k, 3);
+      el.innerHTML = Math.round(target * eased).toLocaleString() + '<span>' + suf + '</span>';
+      if (k < 1) requestAnimationFrame(tick);
+    })(t0);
+  }), { threshold: 0.5 });
+  document.querySelectorAll(".stat .n").forEach(el => cio.observe(el));
+
+  /* scroll progress */
+  addEventListener("scroll", () => {
+    const h = document.documentElement;
+    $id("scrollbar").style.width = (h.scrollTop / (h.scrollHeight - h.clientHeight) * 100) + "%";
+  }, { passive: true });
+
+  /* scramble headline — pixel decode cycle */
+  (function () {
+    const el = $id("scramble");
+    if (!el || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const WORDS = ["LOUDER", "DAILY", "VIRAL", "ORGANIC", "EVERYWHERE"];
+    const GLYPHS = "█▓▒░#%&@$0101<>/";
+    let wi = 0;
+    function cycle() {
+      const next = WORDS[wi = (wi + 1) % WORDS.length];
+      const len = Math.max(el.textContent.length, next.length);
+      let frame = 0, total = 16;
+      const iv = setInterval(() => {
+        frame++;
+        let out = "";
+        for (let i = 0; i < next.length; i++) {
+          out += (i < (frame / total) * next.length) ? next[i] : GLYPHS[(Math.random() * GLYPHS.length) | 0];
+        }
+        el.textContent = out;
+        if (frame >= total) { clearInterval(iv); el.textContent = next; setTimeout(cycle, 2200); }
+      }, 40);
+    }
+    setTimeout(cycle, 2200);
+  })();
+
+
+  /* before/after feeds + slider */
+  const gb = $id("ba-grid-before"), ga = $id("ba-grid-after");
+  if (gb) {
+    let b = "", a = "";
+    for (let i = 1; i <= 9; i++) {
+      b += `<img src="https://picsum.photos/seed/pk-old-${i}/220" alt="" loading="lazy">`;
+      a += `<img src="https://picsum.photos/seed/pk-new-${i}/220" alt="" loading="lazy">`;
+    }
+    gb.innerHTML = b; ga.innerHTML = a;
+    const ba = $id("ba"), range = $id("ba-range");
+    range.addEventListener("input", () => ba.style.setProperty("--pos", range.value + "%"));
+  }
+
+  /* 8-bit growth chart — draws itself when visible */
+  (function () {
+    const cv = $id("growth-chart");
+    if (!cv) return;
+    const ctx = cv.getContext("2d");
+    let progress = 0, playing = false, sized = false;
+    function pts(W, H) {
+      // stepped exponential-ish curve, 46 steps
+      const out = []; const n = 46;
+      for (let i = 0; i <= n; i++) {
+        const t = i / n;
+        const v = Math.pow(t, 2.2) * 0.82 + t * 0.08 + (i % 5 === 0 ? 0.012 : 0) - (i % 7 === 0 ? 0.015 : 0);
+        out.push([28 + t * (W - 92), H - 34 - v * (H - 70)]);
+      }
+      return out;
+    }
+    function size() {
+      cv.width = cv.offsetWidth * devicePixelRatio;
+      cv.height = cv.offsetHeight * devicePixelRatio;
+      sized = true;
+    }
+    function draw() {
+      if (!sized) size();
+      const W = cv.width, H = cv.height, d = devicePixelRatio;
+      ctx.clearRect(0, 0, W, H);
+      // dot grid
+      ctx.fillStyle = "rgba(255,255,255,.07)";
+      for (let x = 28; x < W - 20; x += 34 * d) for (let y = 20; y < H - 20; y += 34 * d) ctx.fillRect(x, y, 2, 2);
+      const P = pts(W, H);
+      const upto = Math.floor(progress * (P.length - 1));
+      // stepped pixel line
+      ctx.strokeStyle = "#AE96FA"; ctx.lineWidth = 3 * d;
+      ctx.beginPath();
+      for (let i = 0; i <= upto; i++) {
+        const [x, y] = P[i];
+        if (i === 0) ctx.moveTo(x, y);
+        else { ctx.lineTo(x, P[i - 1][1]); ctx.lineTo(x, y); } // step
+      }
+      ctx.stroke();
+      // fill under line
+      if (upto > 0) {
+        ctx.fillStyle = "rgba(139,108,247,.12)";
+        ctx.beginPath();
+        ctx.moveTo(P[0][0], H - 30);
+        for (let i = 0; i <= upto; i++) { ctx.lineTo(P[i][0], P[i - 1] ? P[i - 1][1] : P[i][1]); ctx.lineTo(P[i][0], P[i][1]); }
+        ctx.lineTo(P[upto][0], H - 30); ctx.closePath(); ctx.fill();
+        // pixel marker head
+        const [hx, hy] = P[upto];
+        ctx.fillStyle = "#FFFFFF";
+        ctx.fillRect(hx - 5 * d, hy - 5 * d, 10 * d, 10 * d);
+        if (Math.floor(Date.now() / 400) % 2) {
+          ctx.strokeStyle = "rgba(174,150,250,.6)"; ctx.lineWidth = 1.5 * d;
+          ctx.strokeRect(hx - 9 * d, hy - 9 * d, 18 * d, 18 * d);
+        }
+      }
+      // baseline
+      ctx.strokeStyle = "rgba(255,255,255,.16)"; ctx.lineWidth = 1 * d;
+      ctx.beginPath(); ctx.moveTo(24, H - 30); ctx.lineTo(W - 20, H - 30); ctx.stroke();
+    }
+    function play() {
+      if (playing) return; playing = true;
+      const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (reduced) { progress = 1; draw(); return; }
+      (function tick() {
+        progress = Math.min(1, progress + 0.008);
+        draw();
+        requestAnimationFrame(progress < 1 ? tick : loopBlink);
+      })();
+    }
+    function loopBlink() { draw(); setTimeout(() => requestAnimationFrame(loopBlink), 200); }
+    addEventListener("resize", () => { size(); draw(); });
+    new IntersectionObserver((es, io) => es.forEach(e => {
+      if (e.isIntersecting) { size(); play(); io.unobserve(e.target); }
+    }), { threshold: 0.35 }).observe(cv);
+  })();
+
+
+});
+</script>
+</body>
+</html>

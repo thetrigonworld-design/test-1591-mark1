@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Build your pack — Mboost</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Press+Start+2P&display=swap" rel="stylesheet">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<div class="promobar"><span class="tick">★ LAUNCH WEEK — <b>50% OFF</b> FIRST PACK · CODE <b>LAUNCH50</b> · REAL HUMANS · REAL POSTS · REAL GROWTH · ★ LAUNCH WEEK — <b>50% OFF</b> FIRST PACK · CODE <b>LAUNCH50</b> · REAL HUMANS · REAL POSTS · REAL GROWTH ·</span></div>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a class="logo" href="index.html"><span class="logo-mark">&gt;_</span>m<em>boost</em></a>
+    <div class="nav-links">
+      <a href="index.html#platforms">Platforms</a>
+      <a href="index.html#how">How it works</a>
+      <a href="index.html#features">Features</a>
+      <a href="track.html">Track order</a>
+    </div>
+    <a class="btn btn-ghost" href="track.html">My orders</a>
+  </div>
+</nav>
+
+<main class="order-main wrap">
+
+  <!-- XP BAR -->
+  <div class="xp-wrap boot boot-1">
+    <div class="xp-head"><span>BUILD PROGRESS</span><b id="xp-label">0/4 done</b></div>
+    <div class="xpbar"><i id="xp-fill"></i></div>
+  </div>
+
+  <!-- progress -->
+  <div class="steps-bar boot boot-2" id="steps-bar">
+    <div class="step-dot active" data-step="1"><span class="ic">&gt;_</span>Build</div>
+    <div class="step-link"></div>
+    <div class="step-dot" data-step="2"><span class="ic">€</span>Payment</div>
+    <div class="step-link"></div>
+    <div class="step-dot" data-step="3"><span class="ic">✓</span>Done</div>
+  </div>
+
+  <!-- ============ STEP 1: BUILD ============ -->
+  <div id="view-build">
+    <div class="center boot boot-3" style="margin-bottom:44px">
+      <span class="kicker">new_order.init()</span>
+      <h2>Let's grow your account</h2>
+      <p class="sub" style="margin:0 auto">Enter your username, select your marketing goal and checkout. Our team takes it from there.</p>
+    </div>
+
+    <div class="order-grid">
+      <div>
+        <!-- platform -->
+        <div class="panel boot boot-3">
+          <h3><span class="px-tag">01</span>Platform</h3>
+          <p class="hint">Where should we grow you?</p>
+          <div class="plat-select" id="plat-select"></div>
+        </div>
+
+        <!-- marketing goal -->
+        <div class="panel boot boot-4">
+          <h3><span class="px-tag">02</span>Marketing goal</h3>
+          <p class="hint">Pick the metric we grow toward — real content &amp; promotion until the target's hit.</p>
+          <div class="speed-row" id="goal-row"><p class="hint" style="margin:0">Pick a platform first.</p></div>
+        </div>
+
+        <!-- handle -->
+        <div class="panel boot boot-5">
+          <h3><span class="px-tag">03</span>Username or profile link</h3>
+          <p class="hint">No password, ever — we research your niche from your public profile.</p>
+          <div class="field">
+            <div class="handle-wrap">
+              <span class="at">@</span>
+              <input class="input" id="handle" placeholder="yourbrand — or paste your profile URL" autocomplete="off">
+            </div>
+            <div class="handle-ok" id="handle-ok"></div>
+          </div>
+          <div class="acct-card" id="acct-card" style="display:none"></div>
+        </div>
+
+        <!-- locked until username entered -->
+        <div class="panel unfold-lock boot boot-5" id="unfold-lock">
+          <span class="lock-ic">▚▚</span>
+          <b>Packs &amp; speed unlock here</b>
+          <span id="lock-msg">Enter your username above and your pack options will unfold.</span>
+        </div>
+
+        <div class="unfold" id="unfold">
+          <!-- pack size -->
+          <div class="panel">
+            <h3><span class="px-tag">04</span>Choose your pack</h3>
+            <p class="hint" id="pack-hint">Your growth target. Bigger targets unlock volume discounts at checkout.</p>
+            <div class="size-grid" id="size-grid"></div>
+          </div>
+
+          <!-- cadence -->
+          <div class="panel">
+            <h3><span class="px-tag">05</span>Control the speed</h3>
+            <p class="hint">Spread progress over time, or let our strategists set the natural pace.</p>
+            <div class="speed-row" id="speed-row"></div>
+            <p class="hint" style="margin:14px 0 0">❚❚ Pause &amp; resume your campaign anytime — you're in control.</p>
+            <div class="eta-box">
+              <div class="clock">⏱</div>
+              <div>
+                <span style="display:block;font-family:var(--font-mono);font-size:10.5px;letter-spacing:.08em;color:var(--dim);text-transform:uppercase">Estimated time to target</span>
+                <b id="eta-title">—</b><span id="eta-sub">Pick a pack to see your timeline</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ============ SUMMARY SIDEBAR ============ -->
+      <div class="summary-sticky boot boot-6">
+        <div class="code-card">
+          <div class="term-bar"><i></i><i></i><i></i><span class="term-title">order.json</span></div>
+          <div class="term-body" id="code-summary"></div>
+        </div>
+
+        <div class="summary-box">
+          <div class="sum-row"><span>Selected pack</span><b id="sum-pack">—</b></div>
+          <div class="sum-row" id="row-orig" style="display:none"><span>Original price</span><span class="strike" id="sum-orig">—</span></div>
+          <div class="sum-row"><span>Price per unit</span><b id="sum-unit">—</b></div>
+          <div class="sum-row" id="row-volume" style="display:none"><span>Volume discount</span><b id="sum-volume">—</b></div>
+          <div class="sum-row saving" id="row-coupon" style="display:none"><span id="coupon-label">Coupon</span><span id="sum-coupon">—</span></div>
+
+          <div class="coupon-row">
+            <input class="input" id="coupon" placeholder="COUPON CODE">
+            <button class="btn btn-ghost" id="apply-coupon" type="button">Apply</button>
+          </div>
+          <div class="coupon-msg" id="coupon-msg"></div>
+
+          <div class="sum-row total"><span>Total</span><span><span class="strike" id="sum-strike" style="margin-right:8px;font-size:13px"></span><b id="sum-total">—</b></span></div>
+
+          <button class="btn btn-primary btn-lg" id="to-payment" disabled>Continue →</button>
+          <p class="pay-note">Prices are displayed in EUR · one-time payment · refund on unpublished work</p>
+        </div>
+
+        <!-- compact social proof -->
+        <div class="ord-proof">
+          <div class="ord-badge">
+            <b>Excellent</b><span class="tp-stars">★★★★★</span>
+            <span class="om">4.9/5 · Trusted by 20,000+</span>
+          </div>
+          <div class="ord-revs">
+            <div class="ord-rev">
+              <div class="tp-top"><span class="tp-stars sm">★★★★★</span><span class="tp-date">07/02/2026</span></div>
+              <p>"Sent a plan, I clicked approve, and the posts just appeared — on time, on brand."</p>
+              <span class="rn"><b>Maja K.</b> · Instagram</span>
+            </div>
+            <div class="ord-rev">
+              <div class="tp-top"><span class="tp-stars sm">★★★★★</span><span class="tp-date">12/11/2025</span></div>
+              <p>"Great deal for the quality. Specialists who help with any request — the best I've found."</p>
+              <span class="rn"><b>Claire D.</b> · YouTube</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ STEP 3: SUCCESS ============ -->
+  <div id="view-success" style="display:none">
+    <div class="success-wrap">
+      <div class="level-complete">ORDER CONFIRMED</div>
+      <div class="success-check">
+        <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square"><path d="M4 12.5l5 5L20 6.5"/></svg>
+      </div>
+      <h2>Order shipped to our team!</h2>
+      <p class="sub" style="margin:10px auto 0">Check your inbox — your intake form and receipt are on the way. Your strategist reaches out within 24–48 hours with your content plan.</p>
+      <div class="order-id-chip" id="success-id">…</div>
+      <div style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap">
+        <a class="btn btn-primary btn-lg" href="track.html" id="success-track">Track my order</a>
+        <a class="btn btn-ghost btn-lg" href="order.html">Build another pack</a>
+      </div>
+    </div>
+  </div>
+</main>
+
+<!-- checkout modal -->
+<div class="modal-veil" id="pay-veil" role="dialog" aria-modal="true" aria-labelledby="pay-title">
+  <div class="modal">
+    <button class="modal-close" id="pay-close" aria-label="Close">×</button>
+    <h3 id="pay-title">Checkout</h3>
+    <p class="hint">Secure payment via Stripe — you'll be redirected to Stripe's checkout page. Your order is saved on this device so you can track it anytime.</p>
+    <div class="field">
+      <label for="pay-email">Email for receipt &amp; updates</label>
+      <input class="input" id="pay-email" type="email" placeholder="you@brand.com">
+    </div>
+    <div class="field">
+      <label for="pay-name">Name / brand</label>
+      <input class="input" id="pay-name" placeholder="Your brand name">
+    </div>
+    <div class="sum-row total" style="margin-bottom:10px"><span>Total due</span><b id="pay-total">—</b></div>
+    <button class="btn btn-primary btn-lg" id="pay-now" style="width:100%">Pay with Stripe →</button>
+  </div>
+</div>
+
+<footer>
+  <div class="wrap foot-bottom" style="margin-top:0">
+    <span>© 2026 <span data-brand>Mboost</span></span>
+    <span class="status-ok">all systems operational</span>
+    <a data-support href="#" style="color:var(--gray)">support</a>
+  </div>
+</footer>
+
+<script src="assets/app.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const state = {
+    platform: null, goal: null, size: null, handle: "", speed: "auto", coupon: null,
+  };
+  const qs = new URLSearchParams(location.search);
+  const esc = (v) => String(v).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+
+  const cfg    = () => cfgOf(state.platform);
+  const goalNow = () => state.platform ? goalOf(state.platform, state.goal) : null;
+
+  /* ---------- platform selector ---------- */
+  const platBox = $id("plat-select");
+  Object.entries(PLATFORMS).forEach(([id, p]) => {
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "selectable"; b.dataset.id = id;
+    b.innerHTML = `${ICONS[id]}${p.name}`;
+    b.onclick = () => { setPlatform(id); paint(); };
+    platBox.appendChild(b);
+  });
+
+  function setPlatform(id) {
+    state.platform = id;
+    const c = cfgOf(id);
+    if (!c.goals.some(g => g.id === state.goal)) state.goal = c.goals[0].id;
+    if (!c.packs.some(p => p.size === state.size)) state.size = null;
+    if (!c.speeds.some(s => s.id === state.speed)) state.speed = "auto";
+  }
+
+  /* ---------- marketing goal chips (per platform) ---------- */
+  const goalRow = $id("goal-row");
+  function renderGoals() {
+    if (!state.platform) { goalRow.innerHTML = '<p class="hint" style="margin:0">Pick a platform first.</p>'; return; }
+    goalRow.innerHTML = "";
+    cfg().goals.forEach(g => {
+      const b = document.createElement("button");
+      b.type = "button"; b.className = "selectable"; b.dataset.id = g.id;
+      b.textContent = g.label;
+      b.title = "Growth target: " + g.label;
+      b.onclick = () => { state.goal = g.id; paint(); };
+      goalRow.appendChild(b);
+    });
+  }
+
+  /* ---------- pack sizes (per platform) ---------- */
+  const sizeBox = $id("size-grid");
+  function renderSizes() {
+    if (!state.platform) { sizeBox.innerHTML = '<p class="hint" style="margin:0">Pick a platform first.</p>'; return; }
+    sizeBox.innerHTML = "";
+    cfg().packs.forEach(pk => {
+      const b = document.createElement("button");
+      b.type = "button"; b.className = "selectable"; b.dataset.id = pk.size;
+      b.innerHTML = `${pk.popular ? '<span class="flag-pop">MOST POPULAR</span>' : ""}
+        ${pk.off ? `<span class="off">−${Math.round(pk.off * 100)}%</span>` : ""}
+        <span class="n">${pk.size.toLocaleString()}</span>`;
+      b.onclick = () => { state.size = pk.size; paint(); };
+      sizeBox.appendChild(b);
+    });
+  }
+
+  /* ---------- speed chips (per platform) ---------- */
+  const speedRow = $id("speed-row");
+  function renderSpeeds() {
+    speedRow.innerHTML = "";
+    const speeds = state.platform ? cfg().speeds : mkSpeeds([100, 200, 500, 1000]);
+    speeds.forEach(s => {
+      const b = document.createElement("button");
+      b.type = "button"; b.className = "selectable"; b.dataset.id = s.id;
+      b.textContent = s.label;
+      b.title = s.note;
+      b.onclick = () => { state.speed = s.id; paint(); };
+      speedRow.appendChild(b);
+    });
+  }
+
+  /* ---------- pricing ---------- */
+  const packOf = () => state.platform ? cfg().packs.find(p => p.size === state.size) : null;
+  function totals() {
+    const pk = packOf(), g = goalNow();
+    if (!g || !pk) return null;
+    const base = g.price * pk.size;
+    const afterVol = base * (1 - pk.off);
+    const coupon = state.coupon ? afterVol * COUPONS[state.coupon] : 0;
+    return { base, afterVol, coupon, total: afterVol - coupon, volSave: base - afterVol, unit: afterVol / pk.size };
+  }
+
+  /* ---------- handle validation + account card ---------- */
+  const handleIn = $id("handle"), handleOk = $id("handle-ok");
+  handleIn.addEventListener("input", () => {
+    let v = handleIn.value.trim();
+    const m = v.match(/(?:https?:\/\/)?(?:www\.)?[\w.-]+\.\w+\/(?:@)?([\w.\-]+)/);
+    if (m) v = m[1];
+    state.handle = v.replace(/^@/, "");
+    paint(false);
+  });
+
+  function renderAcct() {
+    const box = $id("acct-card");
+    if (!(state.handle.length >= 2 && state.platform)) { box.style.display = "none"; return; }
+    const niche = detectNiche(state.handle.toLowerCase());
+    box.style.display = "flex";
+    box.innerHTML = `
+      <div class="acct-ava">${esc(state.handle[0].toUpperCase())}</div>
+      <div class="acct-info">
+        <b>We found your account</b>
+        <span>Here's what our AI discovered about <em>@${esc(state.handle)}</em>:</span>
+        <div class="acct-tags">
+          <span class="acct-tag">◈ ${niche}</span>
+          <span class="acct-tag alt">${PLATFORMS[state.platform].name}</span>
+        </div>
+        <span class="acct-note">Your content plan &amp; promotion strategy will be tailored to this niche.</span>
+      </div>`;
+  }
+
+  /* ---------- coupon ---------- */
+  $id("apply-coupon").onclick = () => {
+    const code = $id("coupon").value.trim().toUpperCase();
+    const msg = $id("coupon-msg");
+    if (!code) return;
+    if (COUPONS[code]) {
+      state.coupon = code;
+      msg.textContent = "✓ " + code + " applied — " + Math.round(COUPONS[code] * 100) + "% off";
+      msg.className = "coupon-msg ok";
+      toast("Coupon applied: " + code);
+    } else {
+      state.coupon = null;
+      msg.textContent = "✗ unknown code — try LAUNCH50";
+      msg.className = "coupon-msg err";
+    }
+    paint(false);
+  };
+
+  /* ---------- XP ---------- */
+  function xp() {
+    let n = 0;
+    if (state.platform) n++;
+    if (state.goal) n++;
+    if (state.size) n++;
+    if (state.handle.length >= 2) n++;
+    if (state.speed) n++;
+    return n;
+  }
+
+  /* ---------- paint ---------- */
+  let lastTotal = null;
+  function paint(reBuild = true) {
+    document.querySelectorAll("#plat-select .selectable").forEach(b => b.classList.toggle("on", b.dataset.id === state.platform));
+    if (reBuild) { renderGoals(); renderSizes(); renderSpeeds(); }
+    document.querySelectorAll("#goal-row .selectable").forEach(b => b.classList.toggle("on", b.dataset.id === state.goal));
+    document.querySelectorAll("#size-grid .selectable").forEach(b => b.classList.toggle("on", +b.dataset.id === state.size));
+    document.querySelectorAll("#speed-row .selectable").forEach(b => b.classList.toggle("on", b.dataset.id === state.speed));
+
+    const g = goalNow();
+    const speeds = state.platform ? cfg().speeds : [];
+    const sp = speeds.find(s => s.id === state.speed) || { rate: 0, note: "Pick a pack to see your timeline" };
+    if (sp.rate && state.size) {
+      const days = Math.max(1, Math.ceil(state.size / sp.rate));
+      $id("eta-title").textContent = days === 1 ? "~1 day" : "~" + days + " days";
+      $id("eta-sub").textContent = sp.note;
+    } else if (state.size && speeds.length) {
+      const fast = Math.max(...speeds.map(s => s.rate));
+      const d1 = Math.max(1, Math.ceil(state.size / fast));
+      const d2 = Math.max(d1 + 1, Math.ceil(state.size / (fast / 2)));
+      $id("eta-title").textContent = `~${d1}–${d2} days`;
+      $id("eta-sub").textContent = sp.note;
+    } else {
+      $id("eta-title").textContent = "—";
+      $id("eta-sub").textContent = "Pick a pack to see your timeline";
+    }
+
+    // pack hint follows the goal
+    $id("pack-hint").textContent = g
+      ? `Your ${g.label.toLowerCase()} growth target. Bigger targets unlock volume discounts at checkout.`
+      : "Your growth target. Bigger targets unlock volume discounts at checkout.";
+
+    // account card
+    renderAcct();
+
+    // per-platform username wording
+    const HANDLE_HINTS = {
+      youtube:  "your channel name — or paste your channel URL",
+      tiktok:   "your TikTok username — or paste your profile URL",
+      facebook: "your Page, profile or group — name or URL",
+      linkedin: "your page or profile — name or URL",
+    };
+    handleIn.placeholder = (state.platform && HANDLE_HINTS[state.platform]) || "yourbrand — or paste your profile URL";
+
+    // unfold packs & speed only once the username is in
+    const unlocked = state.platform && state.handle.length >= 2;
+    const unfold = $id("unfold"), lock = $id("unfold-lock");
+    if (unlocked && !unfold.classList.contains("open")) unfold.classList.add("open");
+    if (!unlocked) unfold.classList.remove("open");
+    lock.style.display = unlocked ? "none" : "flex";
+    $id("lock-msg").textContent = !state.platform
+      ? "Pick a platform, then enter your username — your pack options will unfold."
+      : state.platform === "youtube"
+        ? "Enter your YouTube channel name above and your pack options will unfold."
+        : `Enter your ${PLATFORMS[state.platform].name} username above and your pack options will unfold.`;
+
+    // XP bar
+    const points = xp();
+    $id("xp-label").textContent = `${points}/5 done`;
+    $id("xp-fill").style.width = (points / 5 * 100) + "%";
+
+    // handle status
+    if (state.handle.length === 0) { handleOk.textContent = ""; }
+    else if (state.handle.length < 2) { handleOk.textContent = "✗ that handle looks too short"; handleOk.className = "handle-ok err"; }
+    else { handleOk.textContent = "✓ @" + state.handle + " — looks good"; handleOk.className = "handle-ok"; }
+
+    // summary
+    const t = totals();
+    const pk = packOf();
+    $id("sum-pack").textContent = pk && g
+      ? `${pk.size.toLocaleString()} ${g.label} — ${PLATFORMS[state.platform].name}` : "—";
+    $id("sum-unit").textContent = t ? eur(t.unit) : "—";
+    $id("row-volume").style.display = t && t.volSave > 0 ? "flex" : "none";
+    if (t && t.volSave > 0) $id("sum-volume").textContent = "−" + eur(t.volSave);
+    $id("row-coupon").style.display = t && state.coupon ? "flex" : "none";
+    if (t && state.coupon) {
+      $id("coupon-label").textContent = "Coupon " + state.coupon;
+      $id("sum-coupon").textContent = "−" + eur(t.coupon);
+    }
+    $id("sum-strike").textContent = t && (t.volSave > 0 || t.coupon > 0) ? eur(t.base) : "";
+    $id("row-orig").style.display = t && (t.volSave > 0 || t.coupon > 0) ? "flex" : "none";
+    if (t) $id("sum-orig").textContent = eur(t.base);
+    const totalEl = $id("sum-total");
+    totalEl.textContent = t ? eur(t.total) : "—";
+    if (t && lastTotal !== t.total) {
+      totalEl.classList.remove("bump"); void totalEl.offsetWidth; totalEl.classList.add("bump");
+      lastTotal = t.total;
+    }
+
+    // code summary
+    const lines = [];
+    lines.push('<span class="cm">// order.json — updates as you click</span>');
+    lines.push('{');
+    lines.push(`  <span class="k">"platform"</span>: <span class="s">${state.platform ? '"' + PLATFORMS[state.platform].name + '"' : "null"}</span>,`);
+    lines.push(`  <span class="k">"goal"</span>: <span class="s">${g ? '"' + g.label + '"' : "null"}</span>,`);
+    lines.push(`  <span class="k">"target"</span>: <span class="n2">${state.size ? state.size.toLocaleString() : "null"}</span>,`);
+    lines.push(`  <span class="k">"handle"</span>: <span class="s">${state.handle ? '"@' + esc(state.handle) + '"' : "null"}</span>,`);
+    lines.push(`  <span class="k">"pace"</span>: <span class="s">"${sp.label || "Automatic"}"</span>,`);
+    lines.push(`  <span class="k">"shortcuts"</span>: <span class="n2">0</span> <span class="cm">// always</span>`);
+    lines.push('}');
+    $id("code-summary").innerHTML = lines.map(l => `<span class="ln">${l}</span>`).join("");
+
+    // gate CTA
+    const ready = state.platform && state.goal && state.size && state.handle.length >= 2;
+    $id("to-payment").disabled = !ready;
+    $id("to-payment").textContent = ready ? "+ Add to order" :
+      !state.platform ? "Pick a platform above" :
+      state.handle.length < 2 ? "Add your username to continue" : "Pick a pack";
+  }
+
+  /* ---------- checkout flow ---------- */
+  const veil = $id("pay-veil");
+  $id("to-payment").onclick = () => {
+    $id("pay-total").textContent = eur(totals().total);
+    veil.classList.add("show");
+    setStep(2);
+    $id("pay-email").focus();
+  };
+  $id("pay-close").onclick = () => { veil.classList.remove("show"); setStep(1); };
+  veil.addEventListener("click", e => { if (e.target === veil) { veil.classList.remove("show"); setStep(1); } });
+
+  function buildOrder(id, email, status, progress, total) {
+    const g = goalNow();
+    return {
+      id, email,
+      name: $id("pay-name").value.trim(),
+      platform: state.platform,
+      ctype: "pack",
+      goal: state.goal,
+      goalLabel: g ? g.label : "Pack",
+      size: state.size,
+      handle: state.handle,
+      speed: state.speed,
+      coupon: state.coupon,
+      total: +total.toFixed(2),
+      date: new Date().toISOString(),
+      status, progress,
+    };
+  }
+
+  function showSuccess(orderId) {
+    veil.classList.remove("show");
+    setStep(3);
+    $id("view-build").style.display = "none";
+    $id("view-success").style.display = "block";
+    $id("success-id").textContent = "Order ID: " + orderId;
+    $id("success-track").href = "track.html?id=" + orderId;
+    confetti(80);
+    scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  /* Stripe checkout via /api/checkout (Cloudflare Pages Function).
+     Falls back to a local demo order when the API isn't deployed. */
+  $id("pay-now").onclick = async () => {
+    const email = $id("pay-email").value.trim();
+    if (!/^\S+@\S+\.\S+$/.test(email)) { toast("Enter a valid email for your receipt"); $id("pay-email").focus(); return; }
+    const btn = $id("pay-now");
+    btn.disabled = true; btn.textContent = "Connecting to Stripe…";
+    try {
+      const r = await fetch("/api/checkout", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          platform: state.platform, goal: state.goal, size: state.size,
+          handle: state.handle, speed: state.speed, coupon: state.coupon, email,
+        }),
+      });
+      const data = await r.json().catch(() => ({}));
+      if (r.ok && data.url) {
+        saveOrder(buildOrder(data.orderId, email, "Awaiting payment", 2, data.total));
+        location.href = data.url; // → Stripe hosted checkout
+        return;
+      }
+      if (data.error && r.status !== 501) {
+        toast(data.error);
+        btn.disabled = false; btn.textContent = "Pay with Stripe →";
+        return;
+      }
+      throw new Error("stripe-not-available");
+    } catch (e) {
+      /* demo fallback — local preview or Stripe not configured yet */
+      const t = totals();
+      const order = buildOrder(uuid(), email, "Preparing kickoff", 8, t.total);
+      saveOrder(order);
+      toast("Demo mode — Stripe not connected yet");
+      showSuccess(order.id);
+      btn.disabled = false; btn.textContent = "Pay with Stripe →";
+    }
+  };
+
+  function setStep(n) {
+    document.querySelectorAll(".step-dot").forEach(d => {
+      const s = +d.dataset.step;
+      d.classList.toggle("active", s === n);
+      d.classList.toggle("done", s < n);
+    });
+    document.querySelectorAll(".step-link").forEach((l, i) => l.classList.toggle("done", i + 1 < n));
+  }
+
+  /* ---------- init from URL ---------- */
+  if (qs.get("platform") && PLATFORM_CONFIG[qs.get("platform")]) {
+    setPlatform(qs.get("platform"));
+    if (qs.get("goal") && cfg().goals.some(x => x.id === qs.get("goal"))) state.goal = qs.get("goal");
+    if (qs.get("size") && cfg().packs.some(p => p.size === +qs.get("size"))) state.size = +qs.get("size");
+  }
+  paint();
+
+  /* ---------- returning from Stripe ---------- */
+  if (qs.get("paid") === "1" && qs.get("oid")) {
+    const all = getOrders();
+    const o = all.find(x => x.id === qs.get("oid"));
+    if (o) { o.status = "Preparing kickoff"; o.progress = 8; localStorage.setItem(ORDERS_KEY, JSON.stringify(all)); }
+    showSuccess(qs.get("oid"));
+  } else if (qs.get("canceled") === "1") {
+    toast("Payment canceled — your pack is still configured below.");
+  }
+});
+</script>
+</body>
+</html>
